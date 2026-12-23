@@ -1,7 +1,8 @@
 from django.conf import settings
 from django.db import models
+from django.core.validators import FileExtensionValidator
 class Vacancy(models.Model):
-    title=models.CharField(max_length=140); employer_name=models.CharField(max_length=160,blank=True); country=models.CharField(max_length=80); city=models.CharField(max_length=100,blank=True); category=models.CharField(max_length=100,blank=True); salary_text=models.CharField(max_length=100,blank=True); description=models.TextField(); requirements=models.TextField(blank=True); closing_date=models.DateField(null=True,blank=True); is_published=models.BooleanField(default=False); created_at=models.DateTimeField(auto_now_add=True); updated_at=models.DateTimeField(auto_now=True)
+    title=models.CharField(max_length=140); employer_name=models.CharField(max_length=160,blank=True); country=models.CharField(max_length=80); city=models.CharField(max_length=100,blank=True); category=models.CharField(max_length=100,blank=True); salary_text=models.CharField(max_length=100,blank=True); description=models.TextField(); requirements=models.TextField(blank=True); closing_date=models.DateField(null=True,blank=True); pamphlet_image=models.ImageField(upload_to='job_pamphlets/images/',null=True,blank=True); pamphlet_pdf=models.FileField(upload_to='job_pamphlets/pdfs/',null=True,blank=True,validators=[FileExtensionValidator(allowed_extensions=['pdf'])]); is_published=models.BooleanField(default=False); created_at=models.DateTimeField(auto_now_add=True); updated_at=models.DateTimeField(auto_now=True)
     class Meta: ordering=['-created_at']
     def __str__(self): return f'{self.title} — {self.country}'
 class CandidateProfile(models.Model):
